@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Friday Cavalcante Representações - A Maior Black da História!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #0a1628;
+            --darker-blue: #050b14;
+            --accent-blue: #FF6B35;
+            --accent-coral: #FF6B6B;
+            --text-white: #FFFFFF;
+            --text-gray: #B8C5D6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Animated background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 15% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 40%),
+                radial-gradient(ellipse at 85% 70%, rgba(255, 80, 40, 0.06) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 100%, rgba(255, 107, 53, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 15%, rgba(200, 70, 30, 0.04) 0%, transparent 35%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(60px);
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 60%, rgba(255, 107, 53, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 80% 30%, rgba(180, 60, 25, 0.03) 0%, transparent 40%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(80px);
+        }
+
+        /* Top Bar with Countdown */
+        .top-bar {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        /* Marquee Animation */
+        .marquee-container {
+            background: linear-gradient(90deg, #fa5522 0%, #ff6b35 50%, #fa5522 100%);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            padding-left: 100%;
+        }
+
+        .marquee-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: white;
+            font-weight: 700;
+            display: inline-block;
+            padding: 0 40px;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .top-bar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-coral));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        .countdown-top {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .countdown-label-top {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .countdown-numbers {
+            display: flex;
+            gap: 8px;
+        }
+
+        .countdown-block {
+            text-align: center;
+        }
+
+        .countdown-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            line-height: 1;
+            color: var(--text-white);
+            display: block;
+        }
+
+        .countdown-unit {
+            font-size: 10px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .countdown-separator {
+            font-size: 24px;
+            color: var(--text-gray);
+            padding: 0 4px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 50px 0 50px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-glass-wrapper {
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 48px 40px;
+            margin: 0 24px;
+            overflow: hidden;
+        }
+
+        .hero-glass-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(
+                45deg,
+                rgba(255, 107, 53, 0.5),
+                rgba(255, 140, 66, 0.5),
+                rgba(255, 107, 53, 0.5),
+                rgba(255, 160, 72, 0.5)
+            );
+            border-radius: 32px;
+            z-index: -1;
+            background-size: 400% 400%;
+            animation: borderGlow 3s ease infinite;
+            filter: blur(8px);
+        }
+
+        .hero-glass-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+            border-radius: 32px;
+            z-index: -1;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 40px;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #B8C5D6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title-small {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-title-small .highlight {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .hero-divider {
+            width: 70px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+            margin: 18px auto;
+        }
+
+        .hero-main-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(64px, 12vw, 130px);
+            line-height: 0.95;
+            margin-bottom: 28px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #FFFFFF 0%, #E0E7EF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(14px, 1.8vw, 16px);
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 28px;
+            line-height: 1.6;
+        }
+
+        .hero-subtitle strong {
+            color: var(--text-white);
+            font-weight: 700;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #fa5522 0%, #ff6b35 50%, #ff7940 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(250, 85, 34, 0.4);
+            margin-top: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(250, 85, 34, 0.5);
+        }
+
+        .hero-cta:hover::before {
+            left: 100%;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin: 80px 0;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-coral));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(43, 142, 229, 0.3);
+            box-shadow: 0 20px 60px rgba(43, 142, 229, 0.15);
+        }
+
+        .benefit-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .benefit-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .benefit-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .benefit-desc {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            text-align: center;
+            margin: -40px 0 80px;
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        .disclaimer p {
+            font-size: 11px;
+            color: rgba(184, 197, 214, 0.6);
+        }
+
+        /* Simulator Section */
+        .simulator {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 60px 48px;
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .simulator h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(36px, 6vw, 56px);
+            text-align: center;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+
+        .simulator-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 48px;
+            font-size: 16px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-white);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-white);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 0 3px rgba(43, 142, 229, 0.1);
+        }
+
+        input::placeholder {
+            color: rgba(184, 197, 214, 0.4);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23B8C5D6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            padding-right: 48px;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, #fa5522 0%, #ff6b35 50%, #ff7940 100%);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(250, 85, 34, 0.4);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(250, 85, 34, 0.5);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* Event Info */
+        .event-info {
+            text-align: center;
+            padding: 60px 0;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .event-info-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-gray);
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .event-details {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .event-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 16px 28px;
+            border-radius: 50px;
+        }
+
+        .event-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--accent-coral);
+        }
+
+        .event-text {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            color: var(--text-gray);
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .top-bar-content {
+                justify-content: center;
+            }
+
+            .countdown-top {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .simulator {
+                padding: 40px 28px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-details {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .countdown-value {
+                font-size: 20px;
+            }
+
+            .countdown-unit {
+                font-size: 7px;
+            }
+
+            .countdown-block {
+                min-width: 45px;
+            }
+
+            .countdown-label-top {
+                font-size: 9px;
+                white-space: nowrap;
+            }
+
+            .countdown-top {
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .countdown-separator {
+                font-size: 18px;
+            }
+
+            .top-bar-content {
+                padding: 0 16px;
+            }
+
+            .marquee-text {
+                font-size: 14px;
+                letter-spacing: 2px;
+            }
+
+            .marquee-container {
+                padding: 6px 0;
+            }
+
+            .hero {
+                padding: 40px 0;
+                min-height: calc(100vh - 150px);
+                justify-content: flex-start;
+                gap: 18px;
+            }
+
+            .hero-glass-wrapper {
+                padding: 48px 32px;
+                margin: 0 12px;
+                border-radius: 24px;
+            }
+
+            .hero-glass-wrapper::before {
+                border-radius: 24px;
+            }
+
+            .hero-glass-wrapper::after {
+                border-radius: 24px;
+            }
+
+            .hero-badge {
+                font-size: 42px;
+                letter-spacing: 5px;
+                margin-bottom: 14px;
+            }
+
+            .hero-title-small {
+                font-size: 15px;
+                letter-spacing: 1.5px;
+                margin-bottom: 10px;
+                padding: 0 4px;
+            }
+
+            .hero-divider {
+                width: 65px;
+                margin: 14px auto;
+            }
+
+            .hero-main-title {
+                font-size: clamp(52px, 13vw, 68px);
+                margin-bottom: 22px;
+                line-height: 1;
+                padding: 0 4px;
+            }
+
+            .hero-subtitle {
+                font-size: 14px;
+                line-height: 1.6;
+                margin-bottom: 26px;
+                padding: 0 4px;
+            }
+
+            .hero-cta {
+                padding: 16px 36px;
+                font-size: 15px;
+                margin-top: 18px;
+            }
+
+            .benefits {
+                margin: 60px 0 50px;
+            }
+
+            .container {
+                padding: 0 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="countdown-top">
+                <span class="countdown-label-top">A OFERTA TERMINA EM:</span>
+                <div class="countdown-numbers">
+                    <div class="countdown-block">
+                        <span class="countdown-value" id="days-top">00</span>
+                        <span class="countdown-unit">Dias</span>
+                    </div>
+                    <span class="countdown-separator">:</span>
+                    <div class="countdown-block">
+                        <span class="countdown-value" id="hours-top">00</span>
+                        <span class="countdown-unit">Horas</span>
+                    </div>
+                    <span class="countdown-separator">:</span>
+                    <div class="countdown-block">
+                        <span class="countdown-value" id="minutes-top">00</span>
+                        <span class="countdown-unit">Min</span>
+                    </div>
+                    <span class="countdown-separator">:</span>
+                    <div class="countdown-block">
+                        <span class="countdown-value" id="seconds-top">00</span>
+                        <span class="countdown-unit">Seg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marquee Animation -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span class="marquee-text">BLACKFRIDAY CAVALCANTE // A MAIOR DA HISTÓRIA</span>
+            <span class="marquee-text">BLACKFRIDAY CAVALCANTE // A MAIOR DA HISTÓRIA</span>
+            <span class="marquee-text">BLACKFRIDAY CAVALCANTE // A MAIOR DA HISTÓRIA</span>
+            <span class="marquee-text">BLACKFRIDAY CAVALCANTE // A MAIOR DA HISTÓRIA</span>
+            <span class="marquee-text">BLACKFRIDAY CAVALCANTE // A MAIOR DA HISTÓRIA</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-glass-wrapper">
+                <div class="hero-badge">BLACKFRIDAY</div>
+                
+                <p class="hero-title-small">A maior <span class="highlight">Black Friday</span> da Cavalcante Representações</p>
+                
+                <div class="hero-divider"></div>
+                
+                <h1 class="hero-main-title">
+                    A MAIOR BLACK<br>DA HISTÓRIA!
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Realize seus sonhos com <strong>condições exclusivas</strong>: pague até <strong>metade da entrada</strong> 
+                    e comece a pagar sua <strong>primeira parcela só em março de 2026</strong>.*
+                </p>
+                
+                <a href="#simulador" class="hero-cta">📱 Fazer Simulação Agora</a>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="benefits">
+            <div class="benefit-card">
+                <span class="benefit-icon">💰</span>
+                <h3 class="benefit-title">Metade da sua entrada</h3>
+                <p class="benefit-desc">Tenha sua entrada reduzida pela metade!</p>
+            </div>
+
+            <div class="benefit-card">
+                <span class="benefit-icon">📅</span>
+                <h3 class="benefit-title">1ª Parcela em Março</h3>
+                <p class="benefit-desc">Comece a pagar somente em março de 2026</p>
+            </div>
+
+            <div class="benefit-card">
+                <span class="benefit-icon">⏰</span>
+                <h3 class="benefit-title">Oferta Limitada</h3>
+                <p class="benefit-desc">Válida apenas até o final deste mês</p>
+            </div>
+        </section>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+            <p>* Oferta sujeita à análise de crédito</p>
+        </div>
+
+        <!-- Simulator -->
+        <section class="simulator" id="simulador">
+            <h2>Faça Sua Simulação</h2>
+            <p class="simulator-subtitle">Preencha os dados abaixo e receba sua proposta personalizada via WhatsApp</p>
+
+            <form id="simulatorForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nome">Seu Nome</label>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bem">Tipo de Bem</label>
+                        <select id="bem" name="bem" required>
+                            <option value="">Selecione o bem desejado</option>
+                            <option value="Imóvel">Imóvel</option>
+                            <option value="Veículo">Veículo</option>
+                            <option value="Moto">Moto</option>
+                            <option value="Serviços">Serviços</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="valor">Valor do Bem</label>
+                        <input type="text" id="valor" name="valor" placeholder="R$ 0,00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entrada">Possui valor de entrada disponível?</label>
+                        <select id="entrada" name="entrada" required>
+                            <option value="">Selecione uma opção</option>
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parcela">Valor da Parcela</label>
+                        <input type="text" id="parcela" name="parcela" placeholder="R$ 0,00" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="cta-button">
+                    📱 Receber Simulação no WhatsApp
+                </button>
+            </form>
+        </section>
+
+        <!-- Event Info -->
+        <section class="event-info">
+            <p class="event-info-title">Detalhes da Oferta</p>
+            <div class="event-details">
+                <div class="event-detail-item">
+                    <svg class="event-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="event-text">Até 30 de Novembro</span>
+                </div>
+                <div class="event-detail-item">
+                    <svg class="event-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="event-text">Condições Exclusivas</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Cavalcante Representações. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Máscara de dinheiro
+        function formatCurrency(input) {
+            let value = input.value.replace(/\D/g, '');
+            value = (value / 100).toFixed(2);
+            value = value.replace('.', ',');
+            value = value.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+            input.value = 'R$ ' + value;
+        }
+
+        document.querySelectorAll('input[type="text"]').forEach(input => {
+            if (input.id !== 'nome') {
+                input.addEventListener('input', function() {
+                    formatCurrency(this);
+                });
+            }
+        });
+
+        // Countdown timer
+        function updateCountdown() {
+            const endDate = new Date('2025-11-30T23:59:59');
+            const now = new Date();
+            const diff = endDate - now;
+
+            if (diff <= 0) {
+                document.querySelectorAll('.countdown-value').forEach(el => el.textContent = '00');
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            // Update top countdown
+            document.getElementById('days-top').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours-top').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes-top').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds-top').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('simulatorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const bem = document.getElementById('bem').value;
+            const valor = document.getElementById('valor').value;
+            const entrada = document.getElementById('entrada').value;
+            const parcela = document.getElementById('parcela').value;
+
+            const mensagem = `*🔥 BLACK FRIDAY - A MAIOR DE TODOS OS TEMPOS! 🔥*
+
+Olá! Gostaria de fazer uma simulação para a oferta da black:
+
+👤 *Nome:* ${nome}
+🏠 *Bem Desejado:* ${bem}
+💰 *Valor do Bem:* ${valor}
+💵 *Possui Entrada Disponível:* ${entrada}
+📊 *Parcela Pretendida:* ${parcela}
+
+*🎁 VANTAGENS EXCLUSIVAS:*
+✅ Pague até 50% da entrada
+✅ Primeira parcela só em março/2026
+✅ Oferta válida até 30/11/2025
+
+Aguardo o retorno com a simulação! 😊`;
+
+            const whatsappUrl = `https://wa.me/5587998067178?text=${encodeURIComponent(mensagem)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
